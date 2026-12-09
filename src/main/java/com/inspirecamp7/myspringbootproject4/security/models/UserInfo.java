@@ -7,6 +7,7 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 
 import java.util.Arrays;
+import java.util.stream.Stream;
 
 @Entity
 @AllArgsConstructor
@@ -34,8 +35,11 @@ public class UserInfo {
     // roles 는 "ROLE_USER" 또는 "ROLE_ADMIN,ROLE_USER" 처럼 쉼표로 구분된 문자열이다
     public boolean isAdmin() {
         String value = roles == null ? "" : roles;
-        return Arrays.stream(value.split(","))
+
+        return Arrays.stream(value.split(",")) //Stream<String>
+                //.map(roleName -> roleName.trim())
                 .map(String::trim)
+                //.anyMatch(trimRolename -> trimRolename.equals("ROLE_ADMIN"));
                 .anyMatch("ROLE_ADMIN"::equals);
     }
 }
