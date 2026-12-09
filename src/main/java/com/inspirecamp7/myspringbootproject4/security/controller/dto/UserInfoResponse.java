@@ -29,8 +29,8 @@ public class UserInfoResponse {
                 .map(GrantedAuthority::getAuthority)
                 .toList();
         return new UserInfoResponse(
-                userDetails.getUsername(),
-                userDetails.getUserInfo().getName(),
-                roles);
+                userDetails.getUsername(), //email
+                userDetails.getUserInfo().getName(), //name
+                roles); //roleName List
     }
 }
