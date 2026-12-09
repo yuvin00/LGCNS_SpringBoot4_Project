@@ -27,7 +27,6 @@ public class UserInfoInsertRunner implements ApplicationRunner {
         admin.setEmail("admin@aa.com");
         admin.setPassword(passwordEncoder.encode("pwd1"));   // 반드시 암호화
         admin.setRoles("ROLE_ADMIN,ROLE_USER");
-        // userboot / user@aa.com / pwd2 / ROLE_USER 도 같은 방식으로 생성
 
         UserInfo user = UserInfo.builder()
                 .name("userboot")
